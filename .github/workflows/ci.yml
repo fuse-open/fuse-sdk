@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-dependencies.js
+      - run: npm test
+
+  # Installs the packed SDK the way users do and builds the test app with it.
+  sdk:
+    needs: cli
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install the packed SDK
+        run: |
+          npm install
+          npm pack
+          npm install -g fuse-sdk-*.tgz
+
+      - run: fuse --version
+      - run: fuse build dotnet test
+      - run: fuse preview android --build-only test
+      - if: runner.os == 'macOS'
+        run: fuse preview ios-sim --build-only test

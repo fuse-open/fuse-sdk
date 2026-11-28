@@ -1,28 +1,18 @@
-const fs = require("fs")
-const path = require("path")
+// Run before packing: the SDK must name exact versions of its dependencies.
+// fuse-preview has the uno compiler built in, so it only works with the uno it was built
+// for, and each fuse-sdk release is one tested set of uno, fuselibs and fuse-preview.
+// Updating any of them means a new fuse-sdk release.
+const package = require("../package.json")
 
-const json = fs.readFileSync(path.join(__dirname, "..", "package.json"))
-const package = JSON.parse(json)
-
-// https://stackoverflow.com/questions/175739/built-in-way-in-javascript-to-check-if-a-string-is-a-valid-number
-function isAllowed(version) {
-    return version.startsWith("~") ||
-            !isNaN(version[0]) ||
-            version.startsWith("https://")
-}
+const exact = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/
 
 let failed = 0
 
-for (let name in package.dependencies) {
-    if (!isAllowed(package.dependencies[name])) {
-        console.error(`package.json: The version number of ${name} must start with ~ or a number`)
+for (const [name, version] of Object.entries(package.dependencies)) {
+    if (!exact.test(version)) {
+        console.error(`package.json: ${name} must have an exact version, not '${version}'`)
         failed++
     }
 }
 
-if (failed) {
-    console.log("\nWe want to upgrade only patch versions of Uno, Fuselibs and other dependencies.")
-    console.log("Minor version upgrades require a new Fuse SDK release to be made.")
-}
-
-process.exit(failed)
+process.exit(failed ? 1 : 0)
