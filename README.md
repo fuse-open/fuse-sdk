@@ -36,7 +36,20 @@ For rapid development, you can even build and test apps directly on your develop
 
 There's also a visual tool suite called [fuse X](https://fuse-x.com), based on Fuse SDK, offering powerful app creation tools, realtime preview (hot reload) and more, available for macOS and Windows.
 
+## Get started
+
+```shell
+npx fuse-sdk@beta create my-app      # or: npm install -g fuse-sdk@beta, then fuse create my-app
+cd my-app
+npx fuse doctor                      # check that the tools the build needs are installed
+npx fuse preview android-emu         # or ios-sim on a Mac
+```
+
+`fuse create` makes a new app with Fuse SDK installed in it. `--template example` makes one with pages that show animation, TypeScript and effects.
+
 ## Install
+
+To add Fuse SDK to an existing app:
 
 ```shell
 npm install --save-dev fuse-sdk@beta
@@ -51,6 +64,8 @@ Fuse SDK 3.0 is in beta, so its releases are tagged `@beta` on npm.
 ## The `fuse` command
 
 ```shell
+fuse create my-app                # new app in my-app/ (--template example for a showcase)
+fuse doctor                       # check Node.js, .NET, the Android SDK, the JDK and Xcode
 fuse preview android ios-sim      # build, install and live-update the app on Android and the iOS simulator
 fuse build android --run          # build the app and start it
 fuse test dotnet                  # run unit tests

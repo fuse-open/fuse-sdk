@@ -14,12 +14,16 @@
   },
   "bin": {
     "fuse": "fuse.js",
+    "fuse-sdk": "fuse.js",
     "uno": "uno.js"
   },
   "files": [
     "fuse.js",
     "uno.js",
-    "lib/cli.js"
+    "lib/cli.js",
+    "lib/create.js",
+    "lib/doctor.js",
+    "templates"
   ],
   "engines": {
     "node": ">=18"
@@ -27,7 +31,7 @@
   "scripts": {
     "changelog": "node scripts/changelog.js",
     "prepack": "node scripts/check-dependencies.js",
-    "test": "node --test lib/cli.test.js",
+    "test": "node --test lib/cli.test.js lib/create.test.js lib/doctor.test.js",
     "fuse": "node fuse.js",
     "uno": "node uno.js"
   },
