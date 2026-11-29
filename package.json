@@ -1,26 +1,38 @@
 {
   "name": "fuse-sdk",
-  "version": "3.0.0-beta.4",
+  "version": "3.0.0-beta.5",
   "description": "Build beautiful, high-performance iOS and Android apps with a single codebase.",
   "dependencies": {
-    "@fuse-open/fuselibs": "~3.0.0-beta.9",
-    "@fuse-open/tsconfig": "~2.7.0",
-    "@fuse-open/types": "~2.7.1",
-    "@fuse-open/uno": "~3.0.0-beta.10"
+    "@fuse-open/fuse-preview": "1.0.0",
+    "@fuse-open/fuselibs": "3.0.0-beta.12",
+    "@fuse-open/tsconfig": "2.7.0",
+    "@fuse-open/types": "2.7.1",
+    "@fuse-open/uno": "3.0.0-beta.13"
   },
   "devDependencies": {
     "axios": "^1.6.7"
   },
   "bin": {
+    "fuse": "fuse.js",
+    "fuse-sdk": "fuse.js",
     "uno": "uno.js"
   },
   "files": [
-    "uno.js"
+    "fuse.js",
+    "uno.js",
+    "lib/cli.js",
+    "lib/create.js",
+    "lib/doctor.js",
+    "templates"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "changelog": "node scripts/changelog.js",
     "prepack": "node scripts/check-dependencies.js",
-    "test": "uno build test",
+    "test": "node --test lib/cli.test.js lib/create.test.js lib/doctor.test.js",
+    "fuse": "node fuse.js",
     "uno": "node uno.js"
   },
   "repository": {
@@ -36,7 +48,9 @@
     "javascript",
     "typescript",
     "uno",
-    "ux"
+    "ux",
+    "preview",
+    "hot-reload"
   ],
   "author": "Fuse Open",
   "license": "MIT",

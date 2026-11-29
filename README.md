@@ -2,7 +2,7 @@
 <p align="center"><em>Build beautiful, high-performance iOS and Android apps with a single codebase.</em></p>
 
 <p align="center">
-<a href="https://ci.appveyor.com/project/mortend/fuse-sdk/branch/master"><img src="https://img.shields.io/appveyor/ci/mortend/fuse-sdk/master.svg?logo=appveyor&amp;logoColor=silver&amp;style=flat-square" alt="AppVeyor build status"></a>
+<a href="https://github.com/fuse-open/fuse-sdk/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/fuse-open/fuse-sdk/ci.yml?branch=master&amp;style=flat-square" alt="CI status"></a>
 <a href="https://www.npmjs.com/package/fuse-sdk"><img src="https://img.shields.io/npm/v/fuse-sdk.svg?style=flat-square" alt="NPM package"></a>
 <a href="https://www.npmjs.com/package/fuse-sdk"><img src="https://img.shields.io/npm/v/fuse-sdk/beta.svg?style=flat-square" alt="NPM beta"></a>
 <a href="https://fusecommunity.slack.com/"><img src="https://img.shields.io/badge/chat-on slack-blue.svg?style=flat-square" alt="Slack"></a>
@@ -36,23 +36,49 @@ For rapid development, you can even build and test apps directly on your develop
 
 There's also a visual tool suite called [fuse X](https://fuse-x.com), based on Fuse SDK, offering powerful app creation tools, realtime preview (hot reload) and more, available for macOS and Windows.
 
-## Install
+## Get started
 
 ```shell
-npm install fuse-sdk
+npx fuse-sdk@beta create my-app      # or: npm install -g fuse-sdk@beta, then fuse create my-app
+cd my-app
+npx fuse doctor                      # check that the tools the build needs are installed
+npx fuse preview android-emu         # or ios-sim on a Mac
 ```
 
-This will install Fuse SDK, including [`uno`](https://github.com/fuse-open/uno) and [a set of libraries](https://github.com/fuse-open/fuselibs) used to build [Fuse](https://fuseopen.com) apps.
+`fuse create` makes a new app with Fuse SDK installed in it. `--template example` makes one with pages that show animation, TypeScript and effects.
 
-### Beta releases
+## Install
 
-We are currently working on [`beta-3.0`](https://github.com/fuse-open/fuse-sdk/tree/beta-3.0). Releases made from this branch are tagged `@beta` on NPM.
+To add Fuse SDK to an existing app:
 
-## Usage
+```shell
+npm install --save-dev fuse-sdk@beta
+```
 
-Please refer to the following links for information about using Fuse SDK.
+This installs Fuse SDK into your project: [`uno`](https://github.com/fuse-open/uno), [the Fuse libraries](https://github.com/fuse-open/fuselibs) and [`fuse-preview`](https://github.com/fuse-open/fuse-preview), in versions that are tested together, and the `fuse` command. In the project, run it with `npx fuse` (only once fuse-sdk is installed: otherwise npx downloads an unrelated npm package named `fuse`), or install the SDK globally (`npm install -g fuse-sdk@beta`) to run `fuse` anywhere.
 
-* A quick introduction to using Fuse SDK can be found in [this blog post](https://medium.com/@mortendanielfornes/introducing-fuse-sdk-890180044c13).
+Fuse SDK needs [Node.js](https://nodejs.org) 18 or later and the [.NET](https://dotnet.microsoft.com/download) runtime 10 or later. Building for Android needs the Android SDK and a JDK (as installed by Android Studio); building for iOS needs a Mac with Xcode.
+
+Fuse SDK 3.0 is in beta, so its releases are tagged `@beta` on npm.
+
+## The `fuse` command
+
+```shell
+fuse create my-app                # new app in my-app/ (--template example for a showcase)
+fuse doctor                       # check Node.js, .NET, the Android SDK, the JDK and Xcode
+fuse preview android ios-sim      # build, install and live-update the app on Android and the iOS simulator
+fuse build android --run          # build the app and start it
+fuse test dotnet                  # run unit tests
+fuse help                         # all commands
+fuse help build                   # help for one command
+fuse --version                    # versions of the SDK and its tools
+```
+
+`fuse` runs `fuse-preview` for `preview` and the commands that look inside a running preview (`tree`, `inspect`, `js`, `stats`, `design`, `highlight`, `lsp`, ...), and `uno` for building (`build`, `test`, `clean`, `create`, ...). Their arguments are the same as in [uno](https://github.com/fuse-open/uno) and [fuse-preview](https://github.com/fuse-open/fuse-preview). `fuse uno ...` and `fuse fuse-preview ...` run either tool directly, and the `uno` command is still installed too.
+
+## Learn more
+
+More about building apps with Fuse:
 
 * Check out the [official documentation](https://fuseopen.com/docs), [examples](https://fuseopen.com/examples/) and [source code](https://github.com/fuse-open).
 

@@ -1,0 +1,14 @@
+{
+  "name": "__NAME__",
+  "private": true,
+  "devDependencies": {
+    "fuse-sdk": "__SDK_VERSION__"
+  },
+  "scripts": {
+    "android": "fuse preview android",
+    "android-emu": "fuse preview android-emu",
+    "ios-sim": "fuse preview ios-sim",
+    "clean": "fuse clean",
+    "doctor": "fuse doctor"
+  }
+}
